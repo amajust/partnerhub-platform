@@ -1,0 +1,73 @@
+package pages
+
+import "admin_system/models"
+import "admin_system/components"
+
+templ PartnersPage(partners []models.Partner, currentPage, totalPages int) {
+        <html lang="en">
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <title>Partners Management</title>
+                <script src="https://cdn.tailwindcss.com"></script>
+                <link rel="icon" href="/static/favicon.ico" />
+            </head>
+            <body class="bg-gray-50">
+                <div class="flex min-h-screen">
+                    @components.Sidebar()
+                    <div class="flex-1 flex flex-col">
+                        <header class="flex items-center justify-between px-10 py-6 border-b bg-white">
+                            <div class="text-2xl font-bold tracking-tight">Partners Management</div>
+                            <div></div>
+                        </header>
+                        <main class="flex-1 px-10 py-8">
+                            <div class="mb-8">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <h1 class="text-2xl font-bold">Partner Workers</h1>
+                                        <p class="text-gray-500">Manage and track all partner worker statuses and details across regions.</p>
+                                    </div>
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold text-sm shadow flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                                        Add New Partner
+                                    </button>
+                                </div>
+                                <div class="bg-white rounded-lg shadow p-4 flex flex-col gap-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex-1">
+                                            <input type="text" placeholder="Search by name, ID, or role..." class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">All Status</button>
+                                            <button class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Active</button>
+                                            <button class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold">Pending</button>
+                                            <button class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-semibold">Inactive</button>
+                                            <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+                                                More Filters
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg shadow overflow-x-auto">
+                                @components.PartnerTable(partners)
+                            </div>
+                            <div class="flex justify-between items-center mt-4 text-sm text-gray-500">
+                                <div>Showing 1 to @{len(partners)} of 124 results</div>
+                                <div class="flex gap-1">
+                                    <button class="px-2 py-1 rounded border border-gray-300 bg-white">&lt;</button>
+                                    <button class="px-3 py-1 rounded bg-blue-600 text-white">1</button>
+                                    <button class="px-2 py-1 rounded border border-gray-300 bg-white">2</button>
+                                    <button class="px-2 py-1 rounded border border-gray-300 bg-white">3</button>
+                                    <span class="px-2 py-1">...</span>
+                                    <button class="px-2 py-1 rounded border border-gray-300 bg-white">12</button>
+                                    <button class="px-2 py-1 rounded border border-gray-300 bg-white">&gt;</button>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </body>
+        </html>
+}

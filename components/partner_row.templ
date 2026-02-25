@@ -1,0 +1,52 @@
+package components
+
+import "admin_system/models"
+
+// Helper function untuk menentukan warna (Taruh di dalam file .templ atau file .go di package yang sama)
+func getStatusBg(status string) string {
+    switch status {
+    case "active": return "#38a169"
+    case "pending": return "#ecc94b"
+    case "inactive": return "#a0aec0"
+    case "suspended": return "#e53e3e"
+    default: return "#4fd1c5"
+    }
+}
+
+func getStatusClasses(status string) string {
+    switch status {
+    case "active": return "bg-green-100 text-green-800"
+    case "pending": return "bg-yellow-100 text-yellow-800"
+    case "inactive": return "bg-gray-100 text-gray-800"
+    case "suspended": return "bg-red-100 text-red-800"
+    default: return "bg-blue-100 text-blue-800"
+    }
+}
+
+templ PartnerRow(partner models.Partner) {
+    <tr class="hover:bg-gray-50">
+        <td class="flex items-center py-4 px-6 whitespace-nowrap">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white mr-4"
+                style={ "background-color: " + getStatusBg(partner.StatusClass) }>
+                { partner.Initials }
+            </div>
+            <div>
+                <div class="font-semibold text-gray-900">{ partner.Name }</div>
+                <div class="text-gray-500 text-sm">{ partner.Email }</div>
+            </div>
+        </td>
+        <td class="py-4 px-6 whitespace-nowrap">
+            <div class="text-gray-700">{ partner.ID }</div>
+            <div class="text-xs text-blue-500 bg-blue-100 rounded px-2 py-1 inline-block mt-1">{ partner.Role }</div>
+        </td>
+        <td class="py-4 px-6 whitespace-nowrap">
+            <span class={ "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium", getStatusClasses(partner.StatusClass) }>
+                { partner.Status }
+            </span>
+        </td>
+        <td class="py-4 px-6 whitespace-nowrap">{ partner.Location }</td>
+        <td class="py-4 px-6 whitespace-nowrap">{ partner.JoinDate }</td>
+        <td class="py-4 px-6 whitespace-nowrap text-center">
+            </td>
+    </tr>
+}
